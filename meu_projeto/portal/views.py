@@ -1,5 +1,5 @@
 from django.shortcuts import redirect, render
-from portal.models import Autor   
+from portal.models import Autor, Livro 
 from portal.forms import AutorForm
 
 def home(request):
@@ -52,5 +52,7 @@ def formato(request):
      return render(request, 'portal/formato.html')
 
 def livro(request):
-     return render(request, 'portal/livro.html')
+    livros = Livro.objects.all()
+    context = {'livros': livros}
+    return render(request, 'portal/livro.html', context)
     
